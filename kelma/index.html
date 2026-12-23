@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}html,body{margin:0}</style>
+<script src="../shared/config.js"></script>
+<script src="../shared/account.js"></script>
+</head>
+<body>
+<!-- game:start: everything between the two markers is the page Claude shows in claude.ai; it runs the same here -->
+<title>كلمة اليوم</title>
+<meta name="claude:search" content="كلمة اليوم لعبة كلمات عربي زي Wordle: كل يوم كلمة جديدة من 5 حروف تخمّنها في 6 محاولات، والحروف بتتلون أخضر لو في مكانها، ودهبي لو موجودة في مكان تاني، ورمادي لو مش موجودة. كيبورد عربي، وإحصائيات وسلسلة أيام، وكوينز وتلميحات، ونسخ النتيجة للواتساب، وتمرين بكلمات تانية. شكلها ورق كريمي وشريط خيامية مصري.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#f6eedd;--ink:#2b2118;--line:#d8c9ab;--ok:#2f8f5b;--near:#d9a12b;--no:#8b8376;--red:#b8322a;--teal:#127b77;--gut:max(5vw,16px);--ts:58px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Cairo,"Segoe UI",Tahoma,sans-serif;direction:rtl;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#app{height:100%;display:flex;flex-direction:column}
+.band{height:14px;flex:none;background:repeating-linear-gradient(90deg,var(--red) 0 14px,#f2c14e 14px 18px,var(--teal) 18px 32px,#f2c14e 32px 36px);border-bottom:2px solid #6e4426;margin-top:env(safe-area-inset-top,0px)}
+.band.tri{background:linear-gradient(135deg,transparent 50%,var(--bg) 50%) 0 0/14px 14px,linear-gradient(225deg,transparent 50%,var(--bg) 50%) 0 0/14px 14px,repeating-linear-gradient(90deg,var(--red) 0 28px,var(--teal) 28px 56px);height:12px;border:0;margin:0}
+header{flex:none;max-width:560px;width:100%;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px max(var(--gut),env(safe-area-inset-right,0px)) 6px max(var(--gut),env(safe-area-inset-left,0px))}
+h1{margin:0;font:700 32px/1.1 "Aref Ruqaa",Cairo,serif;color:var(--red);white-space:nowrap}
+.num{font-size:14px;font-weight:800;color:#7a6a52;margin-inline-start:6px}
+.sp{flex:1}
+.ib{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fffaf0;display:grid;place-items:center;padding:0;flex:none}
+.ib svg{width:22px;height:22px}
+.coins{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:4px 12px 4px 8px;border-radius:12px;border:2px solid var(--line);background:#fffaf0;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.coins svg{width:22px;height:22px}
+.mode{flex:none;text-align:center;font-size:14px;font-weight:800;color:var(--teal);min-height:22px}
+main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:4px var(--gut)}
+.grid{display:grid;grid-template-rows:repeat(6,var(--ts));gap:6px}
+.row{display:grid;grid-template-columns:repeat(5,var(--ts));gap:6px}
+.t{width:var(--ts);height:var(--ts);border:2px solid var(--line);border-radius:10px;background:#fffdf7;display:grid;place-items:center;font:800 calc(var(--ts)*.5)/1 Cairo,sans-serif;color:var(--ink)}
+.t.f{border-color:#8a7a5a}
+.t.ok,.t.near,.t.no{color:#fff;border-color:transparent}
+.t.ok{background:var(--ok)}.t.near{background:var(--near)}.t.no{background:var(--no)}
+.t.pop{animation:pop .12s}
+.t.flip{animation:flip .5s ease}
+.row.shake{animation:shake .45s}
+.t.jump{animation:jump .5s ease}
+.hints{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;min-height:44px}
+.hbtn{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--teal);background:#fffaf0;color:var(--teal);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.hbtn svg{width:18px;height:18px}
+.hbtn:disabled{border-color:var(--line);color:#a89a80;cursor:default}
+.htxt{font-size:14px;font-weight:700;color:#6e5a3a}
+.kb{flex:none;width:100%;max-width:560px;margin:0 auto;padding:6px max(10px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:7px}
+.kr{display:flex;gap:5px;justify-content:center}
+.k{flex:1 1 0;max-width:46px;height:54px;border:0;border-radius:9px;background:#e8dcc2;font:800 19px/1 Cairo,sans-serif;color:var(--ink);padding:0;box-shadow:0 2px 0 #c9b893;touch-action:manipulation}
+.k.w{flex:1.6 1 0;max-width:76px;font-size:14px}
+.k svg{width:22px;height:22px}
+.k.ok{background:var(--ok);color:#fff;box-shadow:0 2px 0 #1e6a40}.k.near{background:var(--near);color:#fff;box-shadow:0 2px 0 #a8781a}.k.no{background:#b9b0a2;color:#fff;box-shadow:0 2px 0 #8b8376}
+.k:active{transform:translateY(2px);box-shadow:none}
+.toast{position:fixed;top:calc(90px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:5;background:var(--ink);color:#fff;padding:9px 18px;border-radius:12px;font-weight:800;font-size:15px;max-width:calc(100% - 32px);text-align:center}
+.veil{position:fixed;inset:0;z-index:6;background:rgba(43,33,24,.55);display:grid;place-items:center;padding:16px var(--gut)}
+.card{width:min(400px,100%);max-height:92%;overflow-y:auto;background:#fffaf0;border:2px solid #c9b893;border-radius:22px;padding:18px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.card h2{margin:0 0 6px;font:700 30px/1.15 "Aref Ruqaa",Cairo,serif;color:var(--red);text-align:center}
+.card p{margin:6px 0;font-size:15px}
+.ex{display:flex;gap:5px;margin:8px 0 2px;--ts:42px}
+.ex .t{font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin:10px 0}
+.stats b{display:block;font:800 26px/1.1 Cairo,sans-serif}
+.stats span{font-size:13px;color:#6e5a3a;font-weight:700}
+.dist{display:flex;flex-direction:column;gap:5px;margin:8px 0 12px}
+.dr{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.dr i{display:block;height:24px;min-width:26px;border-radius:6px;background:var(--no);color:#fff;font-style:normal;font-size:13px;text-align:left;padding:2px 8px;font-variant-numeric:tabular-nums}
+.dr i.me{background:var(--ok)}
+.earn{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:17px;margin:6px 0;color:#7a4c0e}
+.earn svg{width:24px;height:24px}
+.next{text-align:center;font-weight:800;color:var(--teal);margin:4px 0 10px;font-variant-numeric:tabular-nums}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--ok);color:#fff;font-weight:800;font-size:17px;box-shadow:0 3px 0 #1e6a40;margin-top:8px}
+.btn.alt{background:#efe2c4;color:#6e4426;box-shadow:0 3px 0 #c9b08a}
+.btn svg{width:20px;height:20px}
+.word{font:800 30px/1.2 Cairo,sans-serif;text-align:center;letter-spacing:2px;color:var(--ok);margin:2px 0}
+textarea{width:100%;min-height:120px;font:16px Cairo,sans-serif;border:2px solid var(--line);border-radius:12px;padding:8px;margin-top:8px;direction:rtl}
+.note{font-size:13px;color:#7a6a52;text-align:center;margin:10px 0 0}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+@keyframes jump{40%{transform:translateY(-16px)}70%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.t.pop,.t.flip,.row.shake,.t.jump{animation:none}}
+</style>
+
+<div id="app">
+ <div class="band"></div>
+ <header>
+  <h1>كلمة اليوم</h1><span id="num" class="num"></span>
+  <span class="sp"></span>
+  <span class="coins" aria-label="الكوينز"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f2b631" stroke="#a8691b" stroke-width="1.5"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3L12 16.5l-1.3-3.2L7.5 12l3.2-1.3z" fill="#fff4c8"/></svg><b id="coins">0</b></span>
+  <button id="bStats" class="ib" aria-label="الإحصائيات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  <button id="bHelp" class="ib" aria-label="إزاي ألعب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="currentColor"/></svg></button>
+ </header>
+ <div id="mode" class="mode"></div>
+ <main>
+  <div id="grid" class="grid" role="grid" aria-label="محاولاتك"></div>
+  <div class="hints"><button id="bHint" class="hbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="hintLbl"></span></button><span id="htxt" class="htxt" aria-live="polite"></span></div>
+ </main>
+ <div id="kb" class="kb" aria-label="الكيبورد"></div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<div id="help" class="veil" hidden>
+ <div class="card" role="dialog" aria-modal="true" aria-labelledby="hT">
+  <h2 id="hT">إزاي تلعب</h2>
+  <p>خمّن الكلمة في 6 محاولات. كل محاولة كلمة من 5 حروف، وبعدها الحروف بتتلون:</p>
+  <div class="ex"><span class="t ok">ك</span><span class="t">ن</span><span class="t">ا</span><span class="t">ف</span><span class="t">ة</span></div>
+  <p><b>أخضر:</b> الحرف في مكانه الصح.</p>
+  <div class="ex"><span class="t">ف</span><span class="t">ا</span><span class="t near">ن</span><span class="t">و</span><span class="t">س</span></div>
+  <p><b>دهبي:</b> الحرف موجود في الكلمة، بس في مكان تاني.</p>
+  <div class="ex"><span class="t">ر</span><span class="t">م</span><span class="t">ض</span><span class="t no">ا</span><span class="t">ن</span></div>
+  <p><b>رمادي:</b> الحرف مش في الكلمة خالص.</p>
+  <p>كل يوم كلمة جديدة لكل الناس. لما تخلص، تقدر تلعب تمرين بكلمات تانية. الهمزات بتتكتب ألف عادي.</p>
+  <button id="hOk" class="btn">يلا نلعب</button>
+ </div>
+</div>
+
+<div id="res" class="veil" hidden>
+ <div class="card" role="dialog" aria-modal="true" aria-labelledby="rT">
+  <h2 id="rT"></h2>
+  <div id="rWord" class="word" hidden></div>
+  <div id="rEarn" class="earn" hidden></div>
+  <div class="stats"><div><b id="sP">0</b><span>لعبت</span></div><div><b id="sW">0%</b><span>كسبت</span></div><div><b id="sS">0</b><span>أيام ورا بعض</span></div><div><b id="sM">0</b><span>أطول سلسلة</span></div></div>
+  <div id="dist" class="dist"></div>
+  <div id="rNext" class="next"></div>
+  <button id="rShare" class="btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>انسخ النتيجة وابعتها لصحابك</button>
+  <textarea id="rText" readonly hidden></textarea>
+  <button id="rPractice" class="btn alt">العب تمرين بكلمة تانية</button>
+  <button id="rDaily" class="btn alt" hidden>ارجع لكلمة اليوم</button>
+  <button id="rClose" class="btn alt">رجوع</button>
+  <p class="note">نسخة تجريبية: الكوينز محفوظة على الجهاز ده بس، لحد ما نعمل الحسابات.</p>
+ </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;root.lang='ar';root.dir='rtl';
+const LTR=s=>'\u2066'+s+'\u2069';
+const WORDS='مدرسة سيارة طيارة مكتبة حديقة مزرعة سفينة جزيرة مدينة بطاطس طماطم شمسية بحيرة فطيرة حلاوة كنافة قطايف فانوس رمضان كنيسة سحابة عاصفة زلزال بركان زيتون ليمون تفاحة جرجير بامية شوربة عصفور حمامة دجاجة غزالة سنجاب تمساح دلفين فراشة ثعبان ياقوت مرجان مسطرة كراسة سبورة معلمة طالبة جامعة نتيجة شهادة وظيفة بقالة دكتور ممرضة مهندس محامي عسكري بطولة سباحة جمباز شطرنج طاولة مكواة غسالة ثلاجة مروحة دولاب سلالم عمارة ميدان كوبري تاكسي بيتزا فلافل طعمية زبادي نعناع ريحان ينسون سوبيا مانجو جوافة كزبرة سبانخ لوبيا بسكوت جاتوه تورتة عيدية عروسة خطوبة فستان عباية نظارة سلسلة مفتاح محفظة طابعة رسالة تطبيق بطاقة تذكرة سياحة صاروخ مركبة مجداف صنارة جمبري صالون سجادة ستارة مرتبة خرطوم حنفية بانيو صابون شامبو فرشاة معجون زجاجة فنجان ملعقة سكينة صينية مشوار خروجة مزمار ربابة كمنجة جيتار بيانو سينما مسلسل حكاية رواية قصيدة جريدة خريطة بوصلة مسافر تمثال فرعون بردية حضارة تاريخ فلسفة رياضة صحافة تجارة زراعة صناعة سياسة حكومة عاصمة دمياط سعادة صداقة جيران ضيافة كرامة شجاعة نصيحة دقيقة ثانية برودة حرارة رطوبة رمادي'.split(' ');
+const LIST=[...new Set(WORDS)].filter(w=>[...w].length===5);
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rr=rng(20261201),ORDER=LIST.map(w=>[rr(),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const BASE=new Date(2026,11,1);
+const dayNum=()=>{const d=new Date();return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-BASE)/864e5)+1};
+const wordFor=n=>ORDER[((n-1)%ORDER.length+ORDER.length)%ORDER.length];
+const ROWS=['ضصقفغعهخحج','شسيبلاتنمك','طثرةوزظدذ'];
+const KEYS=new Set(ROWS.join(''));
+const NORM={'أ':'ا','إ':'ا','آ':'ا','ى':'ي','ؤ':'و','ئ':'ي'};
+const PRIZE=[150,80,50,30,20,10],HINT=25;
+const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f2b631" stroke="#a8691b" stroke-width="1.5"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3L12 16.5l-1.3-3.2L7.5 12l3.2-1.3z" fill="#fff4c8"/></svg>';
+
+// ---------- what this device remembers ----------
+const KEY='kelma.v1';
+const fresh=()=>({g:[],done:false,won:false,hints:[]});
+let S={coins:50,st:{played:0,wins:0,streak:0,max:0,dist:[0,0,0,0,0,0],lastWin:0},day:0,daily:fresh(),pw:'',practice:fresh(),mode:'daily',helpSeen:false,sound:true};
+try{const t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t==='object')S=Object.assign(S,t)}catch(e){}
+function okGame(x){return x&&Array.isArray(x.g)&&x.g.length<=6&&x.g.every(w=>typeof w==='string'&&[...w].length===5)&&Array.isArray(x.hints)}
+function fix(){if(!okGame(S.daily))S.daily=fresh();if(!okGame(S.practice))S.practice=fresh();if(!S.st||!Array.isArray(S.st.dist)||S.st.dist.length!==6)S.st={played:0,wins:0,streak:0,max:0,dist:[0,0,0,0,0,0],lastWin:0};S.coins=Math.max(0,+S.coins||0);if(!LIST.includes(S.pw))S.pw='';if(S.mode!=='practice'||!S.pw)S.mode='daily'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.Acct&&Acct.user())Acct.save('kelma',S)}
+function roll(){const n=dayNum();if(S.day!==n){S.day=n;S.daily=fresh();if(S.mode==='daily')cur=''}}
+
+// ---------- sound ----------
+let AC=null;
+function ac(){if(!S.sound)return null;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume().catch(()=>{})}catch(e){AC=null}return AC}
+function tone(f,d,v,delay){const a=ac();if(!a)return;try{const t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+const HJ=[293.66,311.13,369.99,392,440,466.16,523.25,587.33,622.25,739.99];
+const sfx={key(){tone(520,.035,.035)},ok(){tone(784,.12,.07)},near(){tone(587,.12,.06)},no(){tone(330,.12,.05)},win(){[0,2,3,4,6,7,9].forEach((k,j)=>tone(HJ[k],.24,.09,j*.09))},bad(){tone(180,.16,.08)}};
+
+// ---------- game ----------
+let cur='',busy=false;
+const game=()=>S.mode==='practice'?S.practice:S.daily;
+const target=()=>S.mode==='practice'?S.pw:wordFor(S.day);
+function score(g,t){g=[...g];t=[...t];const r=Array(5).fill('no'),left={};for(let i=0;i<5;i++){if(g[i]===t[i])r[i]='ok';else left[t[i]]=(left[t[i]]||0)+1}for(let i=0;i<5;i++)if(r[i]!=='ok'&&left[g[i]]>0){r[i]='near';left[g[i]]--}return r}
+const RANK={no:1,near:2,ok:3};
+function keyStates(){const m={},G=game(),t=target();for(const w of G.g){const r=score(w,t);[...w].forEach((ch,i)=>{if(!m[ch]||RANK[r[i]]>RANK[m[ch]])m[ch]=r[i]})}for(const i of G.hints){const ch=[...t][i];m[ch]='ok'}return m}
+
+// ---------- screen ----------
+function buildGrid(){$('#grid').innerHTML=Array.from({length:6},(_,r)=>'<div class="row" role="row">'+Array.from({length:5},(_,c)=>'<span class="t" role="gridcell" id="t'+r+c+'"></span>').join('')+'</div>').join('')}
+function buildKb(){const k=(ch)=>'<button class="k" data-k="'+ch+'" aria-label="'+ch+'">'+ch+'</button>';
+ $('#kb').innerHTML='<div class="kr">'+[...ROWS[0]].map(k).join('')+'</div><div class="kr">'+[...ROWS[1]].map(k).join('')+'</div><div class="kr"><button class="k w" data-k="enter">دخول</button>'+[...ROWS[2]].map(k).join('')+'<button class="k w" data-k="del" aria-label="امسح حرف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h12v14H8l-6-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 9l6 6M17 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>'}
+function paint(){const G=game(),t=target();for(let r=0;r<6;r++){const w=r<G.g.length?[...G.g[r]]:r===G.g.length&&!G.done?[...cur]:[],res=r<G.g.length?score(G.g[r],t):null;
+  for(let c=0;c<5;c++){const el=$('#t'+r+c),ch=w[c]||'';el.textContent=ch;el.className='t'+(res?' '+res[c]:ch?' f':'');el.setAttribute('aria-label',ch?(ch+(res?(res[c]==='ok'?' في مكانه':res[c]==='near'?' موجود في مكان تاني':' مش موجود'):'')):'فاضي')}}
+ const ks=keyStates();for(const b of $$('.k[data-k]')){const ch=b.dataset.k;if(ch.length!==1)continue;b.className='k'+(ks[ch]?' '+ks[ch]:'')}
+ $('#coins').textContent=Math.floor(S.coins).toLocaleString('en-US');
+ $('#num').textContent=S.mode==='practice'?'':LTR('#'+S.day);
+ $('#mode').textContent=S.mode==='practice'?'تمرين: كلمة عشوائية، ومش بتأثر على سلسلتك':'';
+ const hl=G.hints.length,canHint=!G.done&&hl<2&&S.coins>=HINT;$('#bHint').disabled=!canHint;$('#hintLbl').innerHTML=hl>=2?'خلصت التلميحات':'تلميح · '+COIN+HINT;
+ $('#htxt').textContent=G.hints.length?G.hints.map(i=>'الحرف رقم '+(i+1)+' هو «'+[...t][i]+'»').join('، '):''}
+let toastT=0;function toast(m,ms){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},ms||1800)}
+function fit(){const m=$('main'),h=m.clientHeight-54-10-8,w=Math.min(m.clientWidth-32,420);const ts=Math.max(34,Math.floor(Math.min((w-24)/5,(h-30)/6,64)));root.style.setProperty('--ts',ts+'px')}
+
+// ---------- typing ----------
+function press(k){const G=game();if(busy||G.done||!$('#help').hidden||!$('#res').hidden)return;
+ if(k==='enter')return submit();
+ if(k==='del'){if(cur){cur=[...cur].slice(0,-1).join('');paint()}return}
+ if(!KEYS.has(k)||[...cur].length>=5)return;cur+=k;sfx.key();paint();const el=$('#t'+G.g.length+([...cur].length-1));el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function submit(){const G=game(),n=[...cur].length;if(n<5){const row=$('#grid').children[G.g.length];row.classList.remove('shake');void row.offsetWidth;row.classList.add('shake');sfx.bad();toast(n?'الكلمة لازم تبقى 5 حروف':'اكتب كلمة الأول');return}
+ const w=cur,t=target(),res=score(w,t),r=G.g.length;busy=true;G.g.push(w);cur='';save();
+ [...w].forEach((ch,i)=>{const el=$('#t'+r+i);setTimeout(()=>{el.classList.remove('pop');el.classList.add('flip');setTimeout(()=>{el.className='t '+res[i]+' flip';sfx[res[i]]()},250)},i*260)});
+ setTimeout(()=>{busy=false;const won=w===t;if(won||G.g.length>=6)finish(won);paint()},5*260+300)}
+function finish(won){const G=game(),n=G.g.length;G.done=true;G.won=won;let earn=0;
+ if(S.mode==='daily'){const st=S.st;st.played++;if(won){st.wins++;st.dist[n-1]++;st.streak=st.lastWin===S.day-1?st.streak+1:1;st.lastWin=S.day;st.max=Math.max(st.max,st.streak);earn=PRIZE[n-1]+(st.streak>=3?10*Math.min(st.streak,10):0)}else st.streak=0}
+ else if(won)earn=5;
+ S.coins+=earn;if(window.Acct&&earn){Acct.earn('kelma',earn,S.mode==='daily'?'كلمة اليوم':'تمرين');if(S.mode==='daily')Acct.score('kelma',earn)}save();
+ if(won){sfx.win();[...Array(5)].forEach((_,i)=>setTimeout(()=>{const el=$('#t'+(n-1)+i);el.classList.remove('flip');void el.offsetWidth;el.classList.add('jump')},i*90));toast(['عبقري!','ممتاز!','جامد!','حلو!','كويس!','يا دوب!'][n-1],1400)}
+ else{sfx.bad();toast('الكلمة كانت «'+target()+'»',2600)}
+ setTimeout(()=>showRes(earn),won?1500:2300)}
+
+// ---------- results ----------
+let cd=0;
+function shareText(){const G=game(),t=target(),em={ok:'🟩',near:'🟨',no:'⬜'};return'كلمة اليوم #'+S.day+' · '+(G.won?G.g.length:'X')+'/6\n'+G.g.map(w=>'\u200f'+score(w,t).map(x=>em[x]).join('')).join('\n')}
+function showRes(earn){const G=game(),st=S.st,daily=S.mode==='daily';
+ $('#rT').textContent=G.done?(G.won?'برافو!':'معلش، المرة الجاية'):'الإحصائيات';
+ $('#rWord').hidden=!G.done;$('#rWord').textContent=target();
+ $('#rEarn').hidden=!earn;$('#rEarn').innerHTML=COIN+'كسبت '+LTR('+'+earn)+' كوين';
+ $('#sP').textContent=st.played;$('#sW').textContent=LTR((st.played?Math.round(st.wins/st.played*100):0)+'%');$('#sS').textContent=st.streak;$('#sM').textContent=st.max;
+ const mx=Math.max(1,...st.dist),mine=daily&&S.daily.done&&S.daily.won?S.daily.g.length-1:-1;
+ $('#dist').innerHTML=st.dist.map((v,i)=>'<div class="dr"><span>'+(i+1)+'</span><i class="'+(i===mine?'me':'')+'" style="width:'+Math.max(8,v/mx*100)+'%">'+v+'</i></div>').join('');
+ $('#rShare').hidden=!(daily&&G.done);$('#rText').hidden=true;
+ $('#rPractice').hidden=!S.daily.done;$('#rDaily').hidden=daily;
+ clearInterval(cd);const tick=()=>{const d=new Date(),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),s=Math.max(0,Math.floor((n-d)/1000));$('#rNext').textContent=S.daily.done?'كلمة جديدة بعد '+LTR(String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')):'';if(dayNum()!==S.day){roll();paint()}};tick();cd=setInterval(tick,1000);
+ $('#res').hidden=false;$('#rClose').focus()}
+function closeRes(){$('#res').hidden=true;clearInterval(cd)}
+$('#rClose').onclick=closeRes;
+$('#bStats').onclick=()=>showRes(0);
+$('#rShare').onclick=async()=>{const txt=shareText();try{await navigator.clipboard.writeText(txt);toast('اتنسخت! ابعتها لصحابك')}catch(e){const ta=$('#rText');ta.value=txt;ta.hidden=false;ta.focus();ta.select();toast('انسخ النتيجة من المربع')}};
+$('#rPractice').onclick=()=>{let w;do{w=LIST[Math.floor(Math.random()*LIST.length)]}while(w===wordFor(S.day)||w===S.pw);S.pw=w;S.practice=fresh();S.mode='practice';cur='';save();closeRes();paint()};
+$('#rDaily').onclick=()=>{S.mode='daily';cur='';save();closeRes();paint()};
+$('#bHelp').onclick=()=>{$('#help').hidden=false;$('#hOk').focus()};
+$('#hOk').onclick=()=>{$('#help').hidden=true;S.helpSeen=true;save()};
+$('#bHint').onclick=()=>{const G=game(),t=[...target()];if(G.done||G.hints.length>=2||S.coins<HINT)return;const known=new Set(G.hints);for(const w of G.g)score(w,target()).forEach((x,i)=>{if(x==='ok')known.add(i)});const free=[0,1,2,3,4].filter(i=>!known.has(i));if(!free.length){toast('كل الحروف ظاهرة عندك');return}const i=free[Math.floor(Math.random()*free.length)];G.hints.push(i);S.coins-=HINT;save();sfx.ok();paint();toast('الحرف رقم '+(i+1)+' هو «'+t[i]+'»',2400)};
+$('#kb').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;ac();press(b.dataset.k)});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape'){if(!$('#res').hidden)closeRes();if(!$('#help').hidden)$('#hOk').click();return}
+ if(e.key==='Enter'){if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('button')&&!document.activeElement.closest('#kb'))return;e.preventDefault();press('enter');return}
+ if(e.key==='Backspace'){e.preventDefault();press('del');return}
+ const ch=NORM[e.key]||e.key;if(KEYS.has(ch)){e.preventDefault();ac();press(ch)}});
+// a mouse or finger click leaves no focus behind, so a later Enter types the word instead of pressing that button again
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&e.detail>0&&document.activeElement===b)b.blur()});
+addEventListener('resize',fit);
+
+// ---------- start ----------
+function start(d){if(d&&d.S&&typeof d.S==='object')S=Object.assign(S,d.S);fix();roll();buildGrid();buildKb();fit();paint();save();
+ if(!S.helpSeen){$('#help').hidden=false;$('#hOk').focus()}else if(S.mode==='daily'&&S.daily.done)setTimeout(()=>showRes(0),400);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)}
+if(location.hash==='#test')window.__w={s:()=>JSON.parse(JSON.stringify(S)),word:()=>target(),list:LIST.length,score:(g,t)=>score(g,t)};
+try{window.claude?.hot?.snapshot?.(()=>({S:JSON.parse(JSON.stringify(S))}))}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<!-- game:end -->
+</body>
+</html>

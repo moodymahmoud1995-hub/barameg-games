@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صالة الألعاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#f6eedd;--ink:#2b2118;--line:#d8c9ab;--red:#b8322a;--teal:#127b77;--gold:#e9b949;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,"Segoe UI",Tahoma,sans-serif}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.band{height:14px;margin-top:env(safe-area-inset-top,0px);background:repeating-linear-gradient(90deg,var(--red) 0 14px,#f2c14e 14px 18px,var(--teal) 18px 32px,#f2c14e 32px 36px);border-bottom:2px solid #6e4426}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px 10px}
+h1{margin:0;font:700 46px/1.05 "Aref Ruqaa",Cairo,serif;color:var(--red)}
+.sub{margin:8px 0 0;color:#6e5a3a;font-weight:700;max-width:46ch}
+.total{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px;border-radius:14px;background:#fffaf0;border:2px solid var(--line);font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.total svg,.c svg,.bal svg{width:22px;height:22px;flex:none}
+.panel{background:#fffaf0;border:2px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);padding:16px;margin-block:10px 16px}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.acct h2,.lb h2{margin:0;font:700 30px/1.1 "Aref Ruqaa",Cairo,serif;color:var(--teal)}
+.acct p{margin:4px 0 0;color:#4a3a26}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--teal);color:#fff;font-weight:800;font-size:16px}
+.btn.alt{background:#efe2c4;color:#6e4426}
+.btn:disabled{opacity:.55;cursor:default}
+.bal{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+form{display:grid;gap:10px;margin-top:12px;max-width:420px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+input{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:#fff;color:var(--ink)}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:1.4em;margin:0}
+.hint{font-size:13px;color:#6e5a3a;margin:0}
+.lb .head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:42px;padding:0 14px;border:0;background:#fff;font-weight:800;color:#6e4426}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;color:#4a3a26}
+.chips button[aria-pressed=true]{border-color:var(--red);background:#fde9e4;color:var(--red)}
+ol{list-style:none;margin:8px 0 0;padding:0}
+ol li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #efe2c4}
+ol li:last-child{border-bottom:0}
+.rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#efe2c4;color:#6e4426;font-variant-numeric:tabular-nums}
+.r1 .rk{background:linear-gradient(#ffe08a,#e0a82e);color:#5a3a08}.r2 .rk{background:linear-gradient(#f3f3f0,#b9bec6);color:#3a3f46}.r3 .rk{background:linear-gradient(#f3c7a0,#c47c45);color:#4a2510}
+.nm{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me{background:#e8f6f4;border-radius:12px}
+.v{font-weight:800;font-variant-numeric:tabular-nums;color:#7a4c0e;white-space:nowrap}
+.mine,.reset,.empty{margin:8px 0 0;font-weight:700;color:#4a3a26}
+.reset{color:var(--red);font-size:14px}
+.empty{color:#6e5a3a}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;padding-block:10px 24px}
+.g{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fffaf0;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);text-decoration:none;color:inherit;transition:transform .15s}
+.g:hover{transform:translateY(-3px)}
+.art{height:136px;display:grid;place-items:center}
+.art svg{width:150px;height:116px}
+.body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.g h2{margin:0;font:700 30px/1.1 "Aref Ruqaa",Cairo,serif}
+.tag{font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:#efe2c4;color:#6e4426;white-space:nowrap}
+.d{margin:0;color:#4a3a26}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
+.play{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--teal);color:#fff;font-weight:800}
+.c{font-size:14px;font-weight:800;color:#7a4c0e;display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.note{color:#6e5a3a;font-size:14px;padding-bottom:max(30px,env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){.g{transition:none}}
+</style>
+<script src="shared/config.js"></script>
+<script src="shared/account.js"></script>
+</head>
+<body>
+<div class="band"></div>
+<div class="wrap">
+ <header>
+  <div><h1>صالة الألعاب</h1><p class="sub">ست ألعاب لكل الأذواق: ألغاز، وضغط، ومزرعة، وكلمات، ودومينو، وطاولة.</p></div>
+  <span id="total" class="total" hidden></span>
+ </header>
+
+ <section id="acct" class="panel" hidden aria-labelledby="aT">
+  <div class="acct">
+   <div><h2 id="aT">حسابك</h2><p id="aTxt">سجّل عشان كوينزك وسكورك يتحفظوا في حسابك، وتدخل لوحة الأبطال.</p></div>
+   <div id="aOut" class="row"><button id="bNew" class="btn">اعمل حساب</button><button id="bIn" class="btn alt">عندي حساب</button></div>
+   <div id="aIn" class="row" hidden><span id="aBal" class="bal"></span><button id="bOut" class="btn alt">خروج</button></div>
+  </div>
+  <form id="f" hidden novalidate>
+   <label>اليوزر نيم<input id="fName" autocomplete="username" maxlength="20" required></label>
+   <label>الباسورد<input id="fPass" type="password" autocomplete="current-password" minlength="6" required></label>
+   <label id="fPass2L">الباسورد تاني<input id="fPass2" type="password" autocomplete="new-password" minlength="6"></label>
+   <p class="hint" id="fHint">من 3 لـ 20 حرف: عربي أو إنجليزي أو أرقام أو _. والباسورد 6 حروف أو أكتر.</p>
+   <p id="fErr" class="err" role="alert"></p>
+   <div class="row"><button id="fGo" class="btn" type="submit">اعمل الحساب</button><button id="fCancel" class="btn alt" type="button">رجوع</button></div>
+  </form>
+ </section>
+
+ <section id="lb" class="panel lb" hidden aria-labelledby="lT">
+  <div class="head"><h2 id="lT">لوحة الأبطال</h2><div class="seg" role="group" aria-label="الفترة"><button data-p="week" aria-pressed="true">الأسبوع ده</button><button data-p="month" aria-pressed="false">الشهر ده</button></div></div>
+  <div id="chips" class="chips" role="group" aria-label="اللعبة"></div>
+  <ol id="top"></ol>
+  <p id="empty" class="empty" hidden></p>
+  <p id="mine" class="mine" hidden></p>
+  <p id="reset" class="reset"></p>
+ </section>
+
+ <main id="list"></main>
+ <p class="note" id="note">الكوينز دلوقتي محفوظة في كل لعبة لوحدها على الجهاز ده. لما تعمل حساب، كوينزك وسكورك وتقدمك في كل لعبة بيتحفظوا فيه وتلاقيهم من أي جهاز.</p>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const LTR=s=>'\u2066'+s+'\u2069',nf=n=>Number(n||0).toLocaleString('en-US');
+const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f2b631" stroke="#a8691b" stroke-width="1.5"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3L12 16.5l-1.3-3.2L7.5 12l3.2-1.3z" fill="#fff4c8"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tile=(x,y,c)=>'<rect x="'+x+'" y="'+y+'" width="26" height="26" rx="6" fill="'+c+'"/><rect x="'+(x+4)+'" y="'+(y+3)+'" width="18" height="8" rx="3" fill="#fff" opacity=".25"/>';
+const GAMES=[
+ {id:'rassa',n:'رصّة',tag:'ألغاز',unit:'أعلى سكور',d:'اسحب الأشكال وامسح الصفوف. زي Block Blast بمكعبات قيشاني والأهرامات وقت الغروب.',bg:'linear-gradient(#16506e,#3f8fa0 55%,#efa465)',art:tile(47,22,'#f2b631')+tile(75,22,'#17b3a3')+tile(103,22,'#e2502e')+tile(75,50,'#3a66dc')+tile(47,78,'#3ea85a')+tile(75,78,'#ee6f86')},
+ {id:'kanz',n:'كنز الفرعون',tag:'ضغط ومكسب',unit:'كوين اتكسبت',d:'اضغط على العملة الدهب، وطوّر مشاريع بتكسبك وانت قافل، واطلع من فلاح لفرعون.',bg:'radial-gradient(circle at 50% 50%,#2f63a8,#0b244a 70%)',art:'<circle cx="75" cy="58" r="48" fill="#8a5a12"/><circle cx="75" cy="58" r="44" fill="#f2c14e"/><circle cx="75" cy="58" r="36" fill="#ffe08a"/><path d="M48 52q27-16 54 0q-27 14-54 0z" fill="none" stroke="#7a4c0e" stroke-width="4"/><circle cx="75" cy="52" r="7" fill="#7a4c0e"/><path d="M70 62l-3 16M82 62q3 14 13 14q7 0 6-8" fill="none" stroke="#7a4c0e" stroke-width="4" stroke-linecap="round"/>'},
+ {id:'ezba',n:'عزبتي',tag:'مزرعة',unit:'كوين من الطلبات',d:'ازرع واحصد بسحبة صباع، وسلّم طلبات أهل البلد، وكبّر عزبتك.',bg:'linear-gradient(#8fd3f0,#dff4fb 45%,#68bb43 46%,#4c9f37)',art:'<rect x="30" y="64" width="90" height="40" rx="10" fill="#8a5a34"/><g stroke="#b9852a" stroke-width="3" stroke-linecap="round"><path d="M50 98V54M75 98V48M100 98V54"/></g><g fill="#f2c14e"><ellipse cx="50" cy="50" rx="6" ry="12"/><ellipse cx="75" cy="44" rx="6" ry="12"/><ellipse cx="100" cy="50" rx="6" ry="12"/></g>'},
+ {id:'kelma',n:'كلمة اليوم',tag:'كلمات',unit:'نقطة',d:'كلمة عربي جديدة كل يوم تخمّنها في 6 محاولات، وتبعت نتيجتك لصحابك.',bg:'linear-gradient(#f6eedd,#efe2c4)',art:'<g font-family="Cairo,sans-serif" font-weight="800" font-size="30" text-anchor="middle" fill="#fff"><rect x="8" y="34" width="40" height="40" rx="8" fill="#8b8376"/><text x="28" y="66">م</text><rect x="55" y="34" width="40" height="40" rx="8" fill="#d9a12b"/><text x="75" y="66">ل</text><rect x="102" y="34" width="40" height="40" rx="8" fill="#2f8f5b"/><text x="122" y="66">ك</text></g>'},
+ {id:'domino',n:'دومينو القهوة',tag:'قهوة',unit:'نقطة',d:'دومينو ضد الكمبيوتر زي القهاوي: 7 حتت لكل لاعب، والسحب، والنقط لحد 101.',bg:'linear-gradient(#1d6a48,#14523a)',art:'<g transform="rotate(-12 75 58)"><rect x="25" y="34" width="100" height="50" rx="9" fill="#fbf6ea" stroke="#bfa87c" stroke-width="2"/><path d="M75 40v38" stroke="#9a8460" stroke-width="2.5"/><circle cx="75" cy="59" r="3.6" fill="#c8963c"/><g fill="#1e1a16"><circle cx="40" cy="45" r="4.4"/><circle cx="40" cy="59" r="4.4"/><circle cx="40" cy="73" r="4.4"/><circle cx="60" cy="45" r="4.4"/><circle cx="60" cy="59" r="4.4"/><circle cx="60" cy="73" r="4.4"/><circle cx="90" cy="45" r="4.4"/><circle cx="110" cy="73" r="4.4"/><circle cx="110" cy="45" r="4.4"/><circle cx="90" cy="73" r="4.4"/></g></g>'},
+ {id:'tawla',n:'طاولة 31',tag:'قهوة',unit:'نقطة',d:'طاولة ضد الكمبيوتر بالقواعد كاملة: ضرب ودخول وتقفيل ومارس، والماتش لـ 5.',bg:'linear-gradient(#5a3820,#3a2312)',art:'<g transform="rotate(-10 52 58)"><rect x="22" y="30" width="56" height="56" rx="11" fill="#fffaf0" stroke="#c9b48a" stroke-width="2"/><g fill="#1e1a16"><circle cx="37" cy="44" r="5"/><circle cx="37" cy="58" r="5"/><circle cx="37" cy="72" r="5"/><circle cx="63" cy="44" r="5"/><circle cx="63" cy="58" r="5"/><circle cx="63" cy="72" r="5"/></g></g><g transform="rotate(12 100 60)"><rect x="74" y="34" width="52" height="52" rx="10" fill="#fffaf0" stroke="#c9b48a" stroke-width="2"/><g fill="#1e1a16"><circle cx="88" cy="48" r="4.6"/><circle cx="112" cy="48" r="4.6"/><circle cx="100" cy="60" r="4.6"/><circle cx="88" cy="72" r="4.6"/><circle cx="112" cy="72" r="4.6"/></g></g>'}
+];
+const KEYS=Object.fromEntries(GAMES.map(g=>[g.id,g.id+'.v1']));
+function coinsOf(id){try{const s=JSON.parse(localStorage.getItem(id+'.v1')||'null');const c=s&&typeof s.coins==='number'&&isFinite(s.coins)?Math.floor(s.coins):0;return c>0?c:0}catch(e){return 0}}
+function renderGames(){let sum=0;
+ $('#list').innerHTML=GAMES.map(g=>{const c=coinsOf(g.id);sum+=c;return'<a class="g" href="'+g.id+'/index.html"><div class="art" style="background:'+g.bg+'"><svg viewBox="0 0 150 116" aria-hidden="true">'+g.art+'</svg></div><div class="body"><div class="top"><h2>'+g.n+'</h2><span class="tag">'+g.tag+'</span></div><p class="d">'+g.d+'</p><div class="foot"><span class="play">العب</span>'+(c?'<span class="c">'+COIN+nf(c)+'</span>':'')+'</div></div></a>'}).join('');
+ const t=$('#total');t.hidden=!sum;if(sum)t.innerHTML=COIN+'كوينز الألعاب: '+nf(sum)}
+renderGames();
+
+// ---------- account ----------
+const A=window.Acct;
+let mode='new';
+function showAcct(){const u=A.user();$('#aOut').hidden=!!u;$('#aIn').hidden=!u;
+ if(u){$('#aT').textContent='أهلًا '+u.username;$('#aTxt').textContent='كوينزك وسكورك وتقدمك في كل لعبة بيتحفظوا في حسابك.';$('#aBal').innerHTML=COIN+'رصيدك: '+nf(u.coins);$('#f').hidden=true}
+ else{$('#aT').textContent='حسابك';$('#aTxt').textContent='سجّل عشان كوينزك وسكورك يتحفظوا في حسابك، وتدخل لوحة الأبطال.'}}
+function openForm(m){mode=m;$('#f').hidden=false;$('#fPass2L').hidden=m!=='new';$('#fHint').hidden=m!=='new';$('#fGo').textContent=m==='new'?'اعمل الحساب':'ادخل';$('#fPass').autocomplete=m==='new'?'new-password':'current-password';$('#fErr').textContent='';$('#fName').focus()}
+if(A&&A.on){
+ $('#acct').hidden=false;$('#lb').hidden=false;
+ $('#bNew').onclick=()=>openForm('new');$('#bIn').onclick=()=>openForm('in');$('#fCancel').onclick=()=>{$('#f').hidden=true};
+ $('#bOut').onclick=async()=>{await A.signOut();showAcct();loadTop()};
+ $('#f').addEventListener('submit',async e=>{e.preventDefault();const n=$('#fName').value.trim(),p=$('#fPass').value,err=$('#fErr');err.textContent='';
+  if(mode==='new'&&p!==$('#fPass2').value){err.textContent='الباسوردين مش زي بعض';return}
+  $('#fGo').disabled=true;try{if(mode==='new')await A.signUp(n,p);else await A.signIn(n,p);
+   const got=await A.pullSaves(KEYS).catch(()=>0);if(got)renderGames();$('#fPass').value='';$('#fPass2').value='';showAcct();loadTop()}
+  catch(x){err.textContent=x.message}finally{$('#fGo').disabled=false}});
+ A.onChange(showAcct);showAcct();
+ if(A.user())A.refresh().then(()=>A.pullSaves(KEYS)).then(n=>{if(n)renderGames()}).catch(()=>{});
+}
+
+// ---------- leaderboard ----------
+let period='week',game='all';
+const UNIT={all:'كوين'};GAMES.forEach(g=>UNIT[g.id]=g.unit);
+$('#chips').innerHTML=[{id:'all',n:'الكل'}].concat(GAMES).map(g=>'<button data-g="'+g.id+'" aria-pressed="'+(g.id==='all')+'">'+g.n+'</button>').join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;game=b.dataset.g;for(const x of $('#chips').children)x.setAttribute('aria-pressed',String(x===b));loadTop()});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;period=b.dataset.p;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b));loadTop()});
+function cairoNow(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),y:+p.year,m:+p.month,d:+p.day,h:+p.hour%24,mi:+p.minute}}
+function resetText(){const c=cairoNow();let days;if(period==='week'){days=(6-c.dow+7)%7;if(!days)days=7}else{const dim=new Date(c.y,c.m,0).getDate();days=dim-c.d+1}
+ const mins=days*1440-(c.h*60+c.mi),d=Math.floor(mins/1440),h=Math.floor(mins%1440/60);const dt=d===0?'':d===1?'يوم':d===2?'يومين':d<=10?d+' أيام':d+' يوم';const ht=h===0?'':h===1?'ساعة':h===2?'ساعتين':h<=10?h+' ساعات':h+' ساعة';
+ return(period==='week'?'الترتيب بيبدأ من جديد يوم السبت. باقي ':'الترتيب بيبدأ من جديد أول الشهر. باقي ')+[dt,ht].filter(Boolean).join(' و')}
+let seq=0;
+async function loadTop(){if(!(A&&A.on))return;const my=++seq;$('#reset').textContent=resetText();const ol=$('#top');ol.innerHTML='<li><span></span><span class="nm">بيحمّل…</span><span></span></li>';$('#empty').hidden=true;$('#mine').hidden=true;
+ try{const rows=await A.top10(game,period);if(my!==seq)return;
+  if(!rows||!rows.length){ol.innerHTML='';const e=$('#empty');e.textContent=(period==='week'?'لسه محدش دخل الترتيب الأسبوع ده':'لسه محدش دخل الترتيب الشهر ده')+'. العب دلوقتي وخد المركز الأول!';e.hidden=false}
+  else ol.innerHTML=rows.map(r=>'<li class="r'+r.rank+(r.me?' me':'')+'"><span class="rk">'+r.rank+'</span><span class="nm">'+esc(r.username)+(r.me?' · انت':'')+'</span><span class="v">'+LTR(nf(r.value))+' '+UNIT[game]+'</span></li>').join('');
+  if(A.user()&&!(rows||[]).some(r=>r.me)){const m=await A.myRank(game,period).catch(()=>null);if(my!==seq)return;const el=$('#mine');el.textContent=m?'ترتيبك: '+LTR('#'+m.rank)+' من '+m.players+' لاعب. فاضلك شوية وتدخل التوب 10!':'لسه مدخلتش الترتيب في الفترة دي. العب عشان تظهر هنا.';el.hidden=false}}
+ catch(x){if(my!==seq)return;ol.innerHTML='';const e=$('#empty');e.textContent='مش قادر أجيب الترتيب دلوقتي. اتأكد من النت وجرّب تاني.';e.hidden=false}}
+loadTop();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "rassa",
+    "name": "رصّة",
+    "genre": "ألغاز",
+    "like": "Block Blast",
+    "file": "rassa/index.html",
+    "play": "https://moodymahmoud1995-hub.github.io/barameg-games/rassa/",
+    "storageKey": "rassa.v1",
+    "about": "تسحب أشكال على لوحة 8×8 وتمسح الصفوف والأعمدة، بشكل مصري: مكعبات قيشاني والأهرامات وقت الغروب.",
+    "coins": "كوين كل 100 نقطة، و20 للمهمة اليومية، و10 لكل مستوى. الخلفيات بـ 80 و200.",
+    "artifact": "https://claude.ai/artifact/7qFJeaHeWgzLFtWhcBWjmU",
+    "version": "1.0.0"
+  },
+  {
+    "id": "kanz",
+    "name": "كنز الفرعون",
+    "genre": "ضغط ومكسب",
+    "like": "Hamster Kombat و Notcoin",
+    "file": "kanz/index.html",
+    "play": "https://moodymahmoud1995-hub.github.io/barameg-games/kanz/",
+    "storageKey": "kanz.v1",
+    "about": "تضغط على عملة دهب بعين حورس، وتطوّر مشاريع بتكسب في الساعة حتى وانت قافل، من فلاح لفرعون.",
+    "coins": "عملتها بالآلاف: ضغطات، وربح في الساعة لحد 3 ساعات غياب، وهدية يومية من 500 لـ 50 ألف، ومهام، وهدايا المستويات.",
+    "artifact": "https://claude.ai/artifact/RUm7ZJSHfSWd76VDLFPUPd",
+    "version": "1.0.0"
+  },
+  {
+    "id": "ezba",
+    "name": "عزبتي",
+    "genre": "مزرعة",
+    "like": "Hay Day",
+    "file": "ezba/index.html",
+    "play": "https://moodymahmoud1995-hub.github.io/barameg-games/ezba/",
+    "storageKey": "ezba.v1",
+    "about": "تزرع وتحصد بسحبة صباع 7 محاصيل بوقت حقيقي، وتسلّم طلبات أهل البلد، وتكبّر أرضك ومخزنك.",
+    "coins": "الكوينز جوه اقتصاد اللعبة: بتكسبها من الطلبات والبيع، وبتصرفها على البذور والأرض والمخزن.",
+    "artifact": "https://claude.ai/artifact/9L3GHh7ESYHr8uuyFY9XBw",
+    "version": "1.0.0"
+  },
+  {
+    "id": "kelma",
+    "name": "كلمة اليوم",
+    "genre": "كلمات",
+    "like": "Wordle",
+    "file": "kelma/index.html",
+    "play": "https://moodymahmoud1995-hub.github.io/barameg-games/kelma/",
+    "storageKey": "kelma.v1",
+    "about": "كلمة عربي جديدة كل يوم من 5 حروف تخمّنها في 6 محاولات، ونتيجة تتنسخ للواتساب.",
+    "coins": "الحل من أول محاولة 150 ولحد السادسة 10، وبونص لسلسلة الأيام، والتمرين 5، والتلميح بـ 25.",
+    "artifact": "https://claude.ai/artifact/6wcMXx2tzxo6Xui8x2fmoQ",
+    "version": "1.0.0"
+  },
+  {
+    "id": "domino",
+    "name": "دومينو القهوة",
+    "genre": "قهوة",
+    "like": "دومينو القهاوي",
+    "file": "domino/index.html",
+    "play": "https://moodymahmoud1995-hub.github.io/barameg-games/domino/",
+    "storageKey": "domino.v1",
+    "about": "دومينو ضد الكمبيوتر: 7 حتت لكل لاعب والباقي سحب، والنقط لحد 101.",
+    "coins": "10 لكل دور تكسبه، و50 للماتش.",
+    "artifact": "https://claude.ai/artifact/Qz1aY2Nu1Bii6fDqRzFE3j",
+    "version": "1.0.0"
+  },
+  {
+    "id": "tawla",
+    "name": "طاولة 31",
+    "genre": "قهوة",
+    "like": "Backgammon",
+    "file": "tawla/index.html",
+    "play": "https://moodymahmoud1995-hub.github.io/barameg-games/tawla/",
+    "storageKey": "tawla.v1",
+    "about": "طاولة ضد الكمبيوتر بالقواعد كاملة: ضرب ودخول وتقفيل ومارس، والماتش لـ 5.",
+    "coins": "20 لكل نقطة تكسبها، و100 للماتش.",
+    "artifact": "https://claude.ai/artifact/Bc8TrGD8g3NWCZsBuPchUC",
+    "version": "1.0.0"
+  }
+]
