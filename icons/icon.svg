@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17938b"/><stop offset="1" stop-color="#0f6461"/></linearGradient></defs><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath><g clip-path="url(#c)"><rect width="512" height="512" fill="url(#g)"/><g opacity=".95"><rect y="0" width="512" height="34" fill="#f2c14e"/><rect x="0" y="0" width="30" height="34" fill="#b8322a"/><rect x="44" y="0" width="30" height="34" fill="#127b77"/><rect x="88" y="0" width="30" height="34" fill="#b8322a"/><rect x="132" y="0" width="30" height="34" fill="#127b77"/><rect x="176" y="0" width="30" height="34" fill="#b8322a"/><rect x="220" y="0" width="30" height="34" fill="#127b77"/><rect x="264" y="0" width="30" height="34" fill="#b8322a"/><rect x="308" y="0" width="30" height="34" fill="#127b77"/><rect x="352" y="0" width="30" height="34" fill="#b8322a"/><rect x="396" y="0" width="30" height="34" fill="#127b77"/><rect x="440" y="0" width="30" height="34" fill="#b8322a"/><rect x="484" y="0" width="30" height="34" fill="#127b77"/><rect y="34" width="512" height="6" fill="#6e4426"/></g><g transform="translate(-8 22)">
+ <rect x="182" y="138" width="232" height="232" rx="46" transform="rotate(-10 298 254)" fill="#0b4643"/>
+ <g transform="rotate(-10 286 238)">
+  <rect x="170" y="122" width="232" height="232" rx="46" fill="#fffaf0"/>
+  <rect x="170" y="122" width="232" height="232" rx="46" fill="none" stroke="#e6d8b8" stroke-width="10"/>
+  <path d="M196 140h180a26 26 0 0 1 26 26v8H170v-8a26 26 0 0 1 26-26z" fill="#ffffff" opacity=".7"/>
+  <g fill="#2b2118"><circle cx="226" cy="178" r="23"/><circle cx="346" cy="178" r="23"/><circle cx="226" cy="298" r="23"/><circle cx="346" cy="298" r="23"/></g>
+  <circle cx="286" cy="238" r="26" fill="#b8322a"/>
+ </g>
+ <ellipse cx="196" cy="420" rx="84" ry="18" fill="#0b4643" opacity=".55"/>
+ <circle cx="190" cy="342" r="90" fill="#a8691b"/>
+ <circle cx="190" cy="334" r="86" fill="#f2b631"/>
+ <circle cx="190" cy="334" r="64" fill="#ffd56a"/>
+ <path d="M146 300a64 64 0 0 1 74-26" fill="none" stroke="#fff4c8" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+ <path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3L12 16.5l-1.3-3.2L7.5 12l3.2-1.3z" transform="translate(190 334) scale(7.6) translate(-12 -12)" fill="#b8741e"/></g></g></svg>

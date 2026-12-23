@@ -1,0 +1,29 @@
+{
+  "id": "/barameg-games/",
+  "name": "ألعاب برامج بوك",
+  "short_name": "ألعاب بوك",
+  "description": "ست ألعاب: رصّة، كنز الفرعون، عزبتي، كلمة اليوم، دومينو القهوة، طاولة 31. حساب واحد بيحفظ الكوينز والسكور، ولوحة أبطال للأسبوع والشهر.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6eedd",
+  "theme_color": "#127b77",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "رصّة", "short_name": "رصّة", "url": "rassa/index.html", "icons": [{ "src": "icons/rassa-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "كنز الفرعون", "short_name": "كنز الفرعون", "url": "kanz/index.html", "icons": [{ "src": "icons/kanz-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "عزبتي", "short_name": "عزبتي", "url": "ezba/index.html", "icons": [{ "src": "icons/ezba-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "كلمة اليوم", "short_name": "كلمة اليوم", "url": "kelma/index.html", "icons": [{ "src": "icons/kelma-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "دومينو القهوة", "short_name": "دومينو", "url": "domino/index.html", "icons": [{ "src": "icons/domino-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "طاولة 31", "short_name": "طاولة", "url": "tawla/index.html", "icons": [{ "src": "icons/tawla-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
