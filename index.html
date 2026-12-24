@@ -127,7 +127,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),
 {
 const $=s=>document.querySelector(s);
 const LTR=s=>'\u2066'+s+'\u2069',nf=n=>Number(n||0).toLocaleString('en-US');
-const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f2b631" stroke="#a8691b" stroke-width="1.5"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3L12 16.5l-1.3-3.2L7.5 12l3.2-1.3z" fill="#fff4c8"/></svg>';
+const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.6" r="11" fill="#8F5B00"/><circle cx="12" cy="12" r="11" fill="#E3A10E"/><circle cx="12" cy="12" r="9" fill="#FFD24A"/><path d="M12 6.2L7 14.6H12Z" fill="#B87800"/><path d="M12 6.2L17 14.6H12Z" fill="#FFE07A"/><path d="M6.4 15.7H17.6" stroke="#A86A00" stroke-width="1.3" stroke-linecap="round"/><circle cx="15.9" cy="7.5" r="1.5" fill="#FFF3BE"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tile=(x,y,c)=>'<rect x="'+x+'" y="'+y+'" width="26" height="26" rx="6" fill="'+c+'"/><rect x="'+(x+4)+'" y="'+(y+3)+'" width="18" height="8" rx="3" fill="#fff" opacity=".25"/>';
 const GAMES=[

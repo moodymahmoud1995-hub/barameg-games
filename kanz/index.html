@@ -151,7 +151,7 @@ h2{font:30px/1.1 Lalezar,Cairo,sans-serif;margin:6px 0 4px;color:var(--gold);fon
     <button id="rankBtn" class="rank" aria-label="المستويات"><span class="rk-coin"></span><span class="rk-txt"><span><b id="rkName">فلاح</b> <small id="rkNum">1/8</small></span><span class="rkbar"><i id="rkFill"></i></span></span></button>
     <button id="snd" class="ib" aria-pressed="true" aria-label="اقفل الصوت"></button>
    </div>
-   <div class="bal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f2b631" stroke="#a8691b" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="none" stroke="#fff0b8" stroke-width="1.2" opacity=".8"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3L12 16.5l-1.3-3.2L7.5 12l3.2-1.3z" fill="#fff4c8"/></svg><b id="bal">0</b></div>
+   <div class="bal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.6" r="11" fill="#8F5B00"/><circle cx="12" cy="12" r="11" fill="#E3A10E"/><circle cx="12" cy="12" r="9" fill="#FFD24A"/><path d="M12 6.2L7 14.6H12Z" fill="#B87800"/><path d="M12 6.2L17 14.6H12Z" fill="#FFE07A"/><path d="M6.4 15.7H17.6" stroke="#A86A00" stroke-width="1.3" stroke-linecap="round"/><circle cx="15.9" cy="7.5" r="1.5" fill="#FFF3BE"/></svg><b id="bal">0</b></div>
    <div class="stats"><span class="chip">كل ضغطة <b id="pt">+1</b></span><span class="chip">في الساعة <b id="ph">+0</b></span></div>
   </div>
  </header>
@@ -245,7 +245,7 @@ h2{font:30px/1.1 Lalezar,Cairo,sans-serif;margin:6px 0 4px;color:var(--gold);fon
   <h2 id="mT"></h2>
   <div id="mC" class="mcoin" hidden></div>
   <p id="mB"></p>
-  <div id="mA" class="amt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f2b631" stroke="#a8691b" stroke-width="1.5"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3L12 16.5l-1.3-3.2L7.5 12l3.2-1.3z" fill="#fff4c8"/></svg><span id="mAv"></span></div>
+  <div id="mA" class="amt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.6" r="11" fill="#8F5B00"/><circle cx="12" cy="12" r="11" fill="#E3A10E"/><circle cx="12" cy="12" r="9" fill="#FFD24A"/><path d="M12 6.2L7 14.6H12Z" fill="#B87800"/><path d="M12 6.2L17 14.6H12Z" fill="#FFE07A"/><path d="M6.4 15.7H17.6" stroke="#A86A00" stroke-width="1.3" stroke-linecap="round"/><circle cx="15.9" cy="7.5" r="1.5" fill="#FFF3BE"/></svg><span id="mAv"></span></div>
   <p id="mN" class="note" hidden></p>
   <button id="mBtn" class="primary"></button>
  </div>
@@ -297,7 +297,7 @@ const SOON=[{t:'استخدم وصلة النهارده',r:5000,ic:'wasla'},{t:'�
 const HJ=[293.66,311.13,369.99,392,440,466.16,523.25,587.33,622.25,739.99,783.99,880];
 const I48=s=>'<svg viewBox="0 0 48 48" aria-hidden="true">'+s+'</svg>';
 const ICONS={
- coin:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f2b631" stroke="#a8691b" stroke-width="1.5"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3L12 16.5l-1.3-3.2L7.5 12l3.2-1.3z" fill="#fff4c8"/></svg>',
+ coin:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.6" r="11" fill="#8F5B00"/><circle cx="12" cy="12" r="11" fill="#E3A10E"/><circle cx="12" cy="12" r="9" fill="#FFD24A"/><path d="M12 6.2L7 14.6H12Z" fill="#B87800"/><path d="M12 6.2L17 14.6H12Z" fill="#FFE07A"/><path d="M6.4 15.7H17.6" stroke="#A86A00" stroke-width="1.3" stroke-linecap="round"/><circle cx="15.9" cy="7.5" r="1.5" fill="#FFF3BE"/></svg>',
  lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>',
  wheat:I48('<path d="M24 44V12" stroke="#f6e2b8" stroke-width="2.4" stroke-linecap="round"/><g fill="#f2c14e"><ellipse cx="24" cy="9" rx="3.2" ry="5.5"/><ellipse cx="19.5" cy="17" rx="3" ry="5.6" transform="rotate(-32 19.5 17)"/><ellipse cx="28.5" cy="17" rx="3" ry="5.6" transform="rotate(32 28.5 17)"/><ellipse cx="19.5" cy="26" rx="3" ry="5.6" transform="rotate(-32 19.5 26)"/><ellipse cx="28.5" cy="26" rx="3" ry="5.6" transform="rotate(32 28.5 26)"/><ellipse cx="19.5" cy="35" rx="3" ry="5.6" transform="rotate(-32 19.5 35)"/><ellipse cx="28.5" cy="35" rx="3" ry="5.6" transform="rotate(32 28.5 35)"/></g>'),
  fish:I48('<path d="M8 20q10-12 24 0q-14 12-24 0z" fill="#7ff0e0"/><path d="M31 20l9-7v14z" fill="#7ff0e0"/><circle cx="14" cy="18.5" r="1.9" fill="#143b6e"/><path d="M5 33q5-4 9.5 0t9.5 0 9.5 0 9.5 0M9 40q4.5-3.5 9 0t9 0 9 0" stroke="#3fd0c9" stroke-width="2.4" fill="none" stroke-linecap="round"/>'),
