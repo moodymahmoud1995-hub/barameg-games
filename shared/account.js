@@ -155,6 +155,14 @@
     },
     async top10(game, period){ if (!ON) return null; await fresh(); return call('/rest/v1/rpc/top10', { body: { g: game, period } }); },
     async myRank(game, period){ if (!ON || !session || !(await fresh())) return null; const r = await call('/rest/v1/rpc/my_rank', { body: { g: game, period } }); return r && r[0] || null; },
+    // أي دالة تانية على السيرفر (زي المتجر والأرقام). auth: false = من غير الحساب خالص
+    async rpc(name, body, o){
+      if (!ON) throw new Error('offline');
+      o = o || {};
+      if (o.auth !== false && session) await fresh();
+      try { return await call('/rest/v1/rpc/' + name, { body: body || {}, auth: o.auth }); }
+      catch (e) { e.say = say(e); throw e; }
+    },
     flush
   };
   window.Acct = api;
