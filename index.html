@@ -75,11 +75,47 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),
 .play{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--teal);color:#fff;font-weight:800}
 .c{font-size:14px;font-weight:800;color:#7a4c0e;display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
 .note{color:#6e5a3a;font-size:14px;padding-bottom:max(30px,env(safe-area-inset-bottom,0px))}
+/* تطبيقات برامج بوك (من apps.json) وصندوق «اقتراح أو شكوى» */
+.apps h2,.fbp h2{margin:0;font:700 30px/1.1 "Aref Ruqaa",Cairo,serif;color:var(--teal)}
+.apps p,.fbp p{margin:4px 0 0;color:#4a3a26}
+.bbapps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;margin-top:12px}
+.bbapp{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#fff;border:2px solid #efe2c4;color:inherit;text-decoration:none}
+.bbapp-ic{width:48px;height:48px;border-radius:12px;flex:none;display:grid;place-items:center;background:#efe2c4;color:#6e4426;font-weight:800;font-size:20px;object-fit:cover}
+.bbapp-tx{flex:1}
+.bbapp-tx b{display:block;font-size:17px}
+.bbapp-tx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#6e5a3a;font-size:13px;line-height:1.45}
+.bbapp-new{font-style:normal;font-size:11px;font-weight:800;color:#5a3a08;background:var(--gold);border-radius:99px;padding:1px 8px;margin-inline-start:6px;vertical-align:2px}
+.bbapp-go{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+.fbp .row{margin-top:10px}
+.fbx{display:grid;gap:10px;margin-top:12px;max-width:560px}
+.fbx-note{margin:0;color:#4a3a26;font-size:14px}
+.fbx-kinds{display:flex;flex-wrap:wrap;gap:6px}
+.fbx-kind{min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;color:#4a3a26}
+.fbx-kind.on{border-color:var(--teal);background:var(--teal);color:#fff}
+.fbx-text{width:100%;min-height:120px;resize:vertical;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.fbx-count{color:#6e5a3a;font-size:12px}
+.fbx-send{justify-self:start}
+.fbx-msg{margin:0;min-height:1.3em;font-weight:700;font-size:14px;color:var(--teal)}
+.fbx-msg.err{color:var(--red)}
+.fbx-hist{display:grid;gap:8px}
+.fbx-h{margin:6px 0 0;font-size:16px}
+.fbx-item{background:#fff;border:2px solid #efe2c4;border-radius:12px;padding:10px 12px}
+.fbx-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#6e5a3a}
+.fbx-top b{color:var(--ink)}
+.fbx-body{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.fbx-reply{margin-top:8px;border-inline-start:4px solid var(--teal);padding-inline-start:10px}
+.fbx-reply.new{border-color:var(--gold)}
+.fbx-reply b{font-size:13px;color:var(--teal)}
+.fbx-reply p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.fbx-wait{color:#6e5a3a;font-size:12px}
+.fbdot{font-size:12px;font-weight:800;color:#5a3a08;background:var(--gold);border-radius:99px;padding:1px 9px;margin-inline-start:6px}
 @media (prefers-reduced-motion:reduce){.g{transition:none}}
 </style>
 <script src="shared/config.js"></script>
 <script src="shared/account.js"></script>
 <script src="shared/app.js"></script>
+<script src="shared/bbapps.js"></script>
+<script src="shared/feedback.js"></script>
 </head>
 <body>
 <div class="band"></div>
@@ -121,6 +157,20 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),
  </section>
 
  <main id="list"></main>
+
+ <section id="apps" class="panel apps" hidden aria-labelledby="apT">
+  <h2 id="apT">تطبيقات برامج بوك</h2>
+  <p>بنفس حسابك وكوينزك: الكوينز اللي بتكسبها هنا بتفتح بيها مميزات في التطبيقات دي.</p>
+  <div id="apList" class="bbapps"></div>
+ </section>
+
+ <section id="fbp" class="panel fbp" aria-labelledby="fbT">
+  <h2 id="fbT">اقتراح أو شكوى</h2>
+  <p>عندك فكرة لعبة جديدة، أو مشكلة في لعبة، أو شكوى؟ ابعتها لصاحب الألعاب، ورده هيظهرلك هنا.</p>
+  <div class="row"><button id="bFb" class="btn" type="button">اكتب رسالتك<span id="fbDot" class="fbdot" hidden>رد جديد</span></button></div>
+  <div id="fbBox"></div>
+ </section>
+
  <p class="note" id="note">الكوينز دلوقتي محفوظة في كل لعبة لوحدها على الجهاز ده. لما تعمل حساب، كوينزك وسكورك وتقدمك في كل لعبة بيتحفظوا فيه وتلاقيهم من أي جهاز.</p>
 </div>
 <script>
@@ -189,6 +239,22 @@ async function loadTop(){if(!(A&&A.on))return;const my=++seq;$('#reset').textCon
   if(A.user()&&!(rows||[]).some(r=>r.me)){const m=await A.myRank(game,period).catch(()=>null);if(my!==seq)return;const el=$('#mine');el.textContent=m?'ترتيبك: '+LTR('#'+m.rank)+' من '+m.players+' لاعب. فاضلك شوية وتدخل التوب 10!':'لسه مدخلتش الترتيب في الفترة دي. العب عشان تظهر هنا.';el.hidden=false}}
  catch(x){if(my!==seq)return;ol.innerHTML='';const e=$('#empty');e.textContent='مش قادر أجيب الترتيب دلوقتي. اتأكد من النت وجرّب تاني.';e.hidden=false}}
 loadTop();
+
+// ---------- تطبيقات برامج بوك (من apps.json، أي برنامج جديد بيظهر لوحده) ----------
+const BBA=window.BBApps;
+const PLAT=/android/i.test(navigator.userAgent)?'android':/windows/i.test(navigator.userAgent)?'windows':'web';
+if(BBA){BBA.load({app:'games',version:'0',platform:PLAT}).then(r=>{const box=$('#apList');box.textContent='';
+ for(const it of r.others){const a=BBA.card(it);if(it.kind!=='file'){a.target='_blank';a.rel='noopener noreferrer'}box.appendChild(a)}
+ $('#apps').hidden=!r.others.length}).catch(()=>{})}
+
+// ---------- صندوق «اقتراح أو شكوى» ----------
+const FBK=window.Feedback;
+if(!(FBK&&A&&A.on))$('#fbp').hidden=true;
+else{
+ $('#bFb').onclick=()=>{const box=$('#fbBox');if(box.firstChild){box.textContent='';return}
+  FBK.open(box,{app:'games',platform:'web',version:null,btnClass:'btn',onRead:()=>{$('#fbDot').hidden=true}})};
+ FBK.unread('games').then(n=>{$('#fbDot').hidden=!n}).catch(()=>{});
+}
 }
 </script>
 </body>
